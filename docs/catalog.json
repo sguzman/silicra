@@ -18,7 +18,8 @@
       "status": "proposed",
       "revision": "0.0",
       "dependencies": [],
-      "evidence": "Personal desktop PC proposal; processor, form factor and implementation undecided"
+      "evidence": "Processor feasibility survey complete; K3-CoM260 desktop carrier recommended, architecture pending",
+      "report": "https://github.com/sguzman/silicra/blob/main/designs/D01-desktop/feasibility.md"
     }
   ]
 }

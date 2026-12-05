@@ -15,7 +15,7 @@ Owner explicitly wants a personal desktop, NOT a server, compute node or rack. T
 - Candidate desktop requirements: interactive Linux graphical environment, monitor outputs, keyboard/mouse, USB, audio, local SSD storage, networking, power supply, cooling and standard chassis compatibility. Exact interfaces, form factor, discrete GPU support and performance targets require feasibility evidence and owner agreement.
 - No server optimization, headless-first design, clustering or rack work in D01.
 - Deliverables after architecture selection: requirements and source ledger, original electrical schematic, KiCad PCB, 3D visual model, desktop assembly concept, bounded simulations, ERC/DRC evidence and explicit limitations. No fabrication or physical validation claims.
-- No specific processor or implementation selected yet.
+- Preliminary feasibility survey complete: [D01 report](designs/D01-desktop/feasibility.md). K3-CoM260 carrier is the recommended candidate, not an approved architecture; bare-SoC remains an option. Next: resolve module pin/lane and power constraints and settle architecture before schematic.
 
 ## Future candidates (not authorized)
 - Storage backplane / management module, PCIe or network interface board.
