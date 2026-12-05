@@ -32,3 +32,6 @@ Diagnostic [CI run 47574825923](https://github.com/sguzman/silicra/actions/runs/
 
 ## B1a evidence and B1b implementation
 [CI 47578665172](https://github.com/sguzman/silicra/actions/runs/47578665172) passed 149 directed checks, 12,288 differential retirements and 393,216 register comparisons; no-ABC generic synthesis: 17,184 cells, 2.46 user CPU seconds. B1b adds all seven load and four store instructions (49 total instruction mnemonics), single-outstanding registered request, precise alignment/error faults and reset cancellation. Preserves B1a source. New CI reruns B1a directed and randomized ALU tests against B1b, memory directed tests, three seeds of 1024 memory transactions and full-state/byte-array checks, plus generic synthesis. B1b results pending. FENCE, ECALL/EBREAK/traps and all privileged/other extensions remain absent. No ISA compliance or physical timing claim.
+
+## B1b verified; B2a authored
+[B2a machine contract](B2-machine-contract.md) records B1b evidence and the machine-only synchronous exception/CSR implementation. B2a CI pending; B1b preserved. Next B2b interrupts and fetched bare-metal program after B2a verification. Full privileged and ISA compliance not claimed.

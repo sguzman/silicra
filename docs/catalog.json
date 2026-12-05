@@ -30,11 +30,11 @@
       "name": "Silicra C01 desktop CPU",
       "kind": "original-processor",
       "status": "simulated",
-      "revision": "B1a",
+      "revision": "B1b",
       "dependencies": [],
-      "evidence": "38 instruction types; 149 directed checks, 12,288 differential retirements and 17,184 generic cells verified; B1b memory RTL pending CI; ABC unresolved",
+      "evidence": "49 instruction types simulated; 3072 memory transactions, 393600 byte comparisons and 18411 generic cells verified; B2a CSR/trap RTL pending; ABC unresolved",
       "report": "https://github.com/sguzman/silicra/blob/main/designs/C01-cpu/README.md",
-      "verification": "https://github.com/sguzman/silicra/actions/runs/47578665172"
+      "verification": "https://github.com/sguzman/silicra/actions/runs/47579818867"
     }
   ]
 }
