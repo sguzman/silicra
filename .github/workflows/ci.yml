@@ -33,6 +33,10 @@ jobs:
         if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
         timeout-minutes: 8
         run: nix develop .#ci --command bash scripts/check-c01.sh synthesis
+      - name: C01-B1a word arithmetic regression and synthesis
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
+        timeout-minutes: 12
+        run: nix develop .#ci --command bash scripts/check-c01-b1a.sh
       - name: CPU ABC mapping experiment (manual only)
         if: ${{ !cancelled() && steps.environment.outcome == 'success' && github.event_name == 'workflow_dispatch' }}
         timeout-minutes: 12

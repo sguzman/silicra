@@ -32,9 +32,9 @@
       "status": "simulated",
       "revision": "B0",
       "dependencies": [],
-      "evidence": "B0 partial RV64 core: 85 directed checks and 12,288 differential retirements passed; ABC mapping timed out; generic gate check pending",
+      "evidence": "B0 verified in simulation and generic gate synthesis (15,864 cells); B1a word arithmetic authored, CI pending; ABC mapping unresolved",
       "report": "https://github.com/sguzman/silicra/blob/main/designs/C01-cpu/README.md",
-      "verification": "https://github.com/sguzman/silicra/actions/runs/47574825923"
+      "verification": "https://github.com/sguzman/silicra/actions/runs/47575599530"
     }
   ]
 }

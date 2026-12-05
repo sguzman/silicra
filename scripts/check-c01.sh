@@ -29,3 +29,7 @@ if [[ "$stage" == mapping ]]; then
   tail -35 "$tmp/mapping.log"
   echo "PASS: C01-B0 ABC generic mapping (not physical timing)"
 fi
+
+if [[ "$stage" == all ]]; then
+  bash scripts/check-c01-b1a.sh
+fi

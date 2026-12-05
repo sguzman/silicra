@@ -32,13 +32,14 @@ fn j(offset: i32, rd: u32) -> u32 {
         | (((n >> 11) & 1) << 20) | (n & 0xff000) | (rd << 7) | 0x6f
 }
 fn main() -> io::Result<()> {
+    let word_mode = std::env::args().nth(2).as_deref() == Some("word");
     let seed: u64 = std::env::args().nth(1).expect("decimal seed").parse().expect("u64 seed");
     assert_ne!(seed, 0);
     let mut rng = Rng(seed);
     let mut regs = [0u64; 32];
     let mut pc = RESET_PC;
     let mut out = BufWriter::new(io::stdout().lock());
-    // 28 operation types exercised cyclically; randomized operands, including x0,
+    // 28 base or 37 word-mode operation types exercised cyclically; randomized operands, including x0,
     // signed immediates and shifts 0..63. JALR and faults remain directed tests.
     for step in 0..STEPS {
         let rd = (rng.next() & 31) as u32;
@@ -54,7 +55,7 @@ fn main() -> io::Result<()> {
         let upper_signed = upper as i32 as i64 as u64;
         let offset = (((rng.next() & 511) as i32) - 256) * 4;
         let mut next_pc = pc.wrapping_add(4);
-        let (insn, result) = match step % 28 {
+        let (insn, result) = match step % if word_mode { 37 } else { 28 } {
             0 => (upper | (rd << 7) | 0x37, Some(upper_signed)),
             1 => (upper | (rd << 7) | 0x17, Some(pc.wrapping_add(upper_signed))),
             2 => (i(imm as u32, rs1, 0, rd), Some(a.wrapping_add(k))),
@@ -88,6 +89,15 @@ fn main() -> io::Result<()> {
                 if take { next_pc = pc.wrapping_add(offset as i64 as u64); }
                 (b(offset, rs2, rs1, f3), None)
             }
+            28 => (i(imm as u32, rs1, 0, rd) | 8, Some((a as u32).wrapping_add(k as u32) as i32 as i64 as u64)),
+            29 => (i(sh & 31, rs1, 1, rd) | 8, Some(((a as u32) << (sh & 31)) as i32 as i64 as u64)),
+            30 => (i(sh & 31, rs1, 5, rd) | 8, Some(((a as u32) >> (sh & 31)) as i32 as i64 as u64)),
+            31 => (i(0x400 | (sh & 31), rs1, 5, rd) | 8, Some(((a as i32) >> (sh & 31)) as i64 as u64)),
+            32 => (r(0, rs2, rs1, 0, rd) | 8, Some((a as u32).wrapping_add(z as u32) as i32 as i64 as u64)),
+            33 => (r(0x20, rs2, rs1, 0, rd) | 8, Some((a as u32).wrapping_sub(z as u32) as i32 as i64 as u64)),
+            34 => (r(0, rs2, rs1, 1, rd) | 8, Some(((a as u32) << (rs_sh & 31)) as i32 as i64 as u64)),
+            35 => (r(0, rs2, rs1, 5, rd) | 8, Some(((a as u32) >> (rs_sh & 31)) as i32 as i64 as u64)),
+            36 => (r(0x20, rs2, rs1, 5, rd) | 8, Some(((a as i32) >> (rs_sh & 31)) as i64 as u64)),
             _ => {
                 next_pc = pc.wrapping_add(offset as i64 as u64);
                 (j(offset, rd), Some(pc.wrapping_add(4)))
