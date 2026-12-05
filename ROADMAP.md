@@ -8,9 +8,14 @@
 ASUS PRIME B650-PLUS: build an independently drawn architectural model using manufacturer specifications and lawful observations. Model power, memory, storage and interconnect interfaces; distinguish known facts from assumptions. No leaked design files, exact trace reconstruction, or manufacturing clone. A full circuit-level reproduction is outside this campaign.
 Acceptance: source ledger, original diagrams, explicit unknowns, dimensional layout concept and clearly scoped simulation where feasible.
 
-## D01 — Original low-voltage rack fan controller (proposed)
-Four independent PWM/tachometer fan channels, modeled thermal control and fault behavior, reproducible circuit/logic simulation, KiCad schematic and PCB with ERC/DRC, BOM and 3D export. Begin with low-voltage DC; exclude mains, high-current power distribution and manufacturing until separately approved.
-Acceptance: documented requirements, measured simulation results, reviewed component ratings, ERC/DRC evidence, interactive catalog assets. Physical tests are a distinct stage.
+## D01 — Original RISC-V computing motherboard (proposed; scope not selected)
+The owner rejected the rack fan controller. The first original hardware should be CPU-centered.
+- Option A: original carrier PCB for a commercial RISC-V compute module (Milk-V Mars CM / JH7110 or Sipeed Lichee Module 4A / TH1520). Scope interfaces only after reviewing exact module pinouts, power and lane constraints.
+- Option B: original bare-SoC motherboard around an existing RISC-V processor, including memory, power, boot and I/O circuits. Higher complexity; requires a datasheet, package and reference-design feasibility audit first.
+- Option C: original CPU RTL and silicon design, deferred unless explicitly selected.
+Goal: a reusable compute node suitable for later machines, racks and clusters. Candidate storage, networking and expansion interfaces are not commitments. No chip selection or implementation authorized yet.
+Sources: https://milkv.io/docs/mars/compute-module/introduction ; https://wiki.sipeed.com/hardware/en/lichee/th1520/lm4a.html ; https://www.starfivetech.com/en/index.php?s=docs
+Proposed deliverables after scope approval: requirements, source ledger, original schematic, KiCad PCB, 3D visualization, interface manifest, bounded simulations, ERC/DRC evidence and documented limitations. No fabricated or physical test claims.
 
 ## Future candidates (not authorized)
 - Storage backplane / management module, PCIe or network interface board.

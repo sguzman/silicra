@@ -13,12 +13,12 @@
     },
     {
       "id": "D01",
-      "name": "Four-channel rack fan controller",
+      "name": "RISC-V computing motherboard",
       "kind": "original-board",
       "status": "proposed",
       "revision": "0.0",
       "dependencies": [],
-      "evidence": "Proposal only; no design or results"
+      "evidence": "Proposal only; compute module carrier or bare-SoC architecture not yet selected"
     }
   ]
 }
