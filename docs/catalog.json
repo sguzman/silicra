@@ -16,11 +16,12 @@
       "name": "Silicra flagship RISC-V desktop",
       "kind": "original-board",
       "status": "conceptual",
-      "revision": "0.1",
+      "revision": "0.2",
       "dependencies": [],
-      "evidence": "Architecture targets only; C01 hypothetical CPU; no electrical or physical validation",
+      "evidence": "Architecture and interface budgets only; CPU, PHY and PCB unimplemented",
       "report": "https://github.com/sguzman/silicra/blob/main/designs/D01-desktop/flagship.md",
-      "diagram": "assets/d01-flagship.svg"
+      "diagram": "assets/d01-flagship.svg",
+      "interface_budget": "https://github.com/sguzman/silicra/blob/main/designs/D01-desktop/interface-budget.md"
     }
   ]
 }

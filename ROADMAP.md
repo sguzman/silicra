@@ -12,7 +12,7 @@ Acceptance: source ledger, original diagrams, explicit unknowns, dimensional lay
 Design a personal graphical desktop, not a server, around a hypothetical original 16-core, 4 GHz-target RISC-V CPU with 128 GiB DDR5 support. Co-design CPU and motherboard interfaces. Earlier K3 study is archived as a historical alternative. Modern desktop connectivity, graphics expansion, Wi-Fi and Bluetooth are required goals.
 - [Flagship design contract and gated phases](designs/D01-desktop/flagship.md)
 - [Machine-readable platform specification](designs/D01-desktop/platform.json)
-- D01-A / C01-A: architecture contract and feasibility checks; next resolve memory/controller/PHY/package/power boundaries.
+- D01-A / C01-A: [interface budget v0.2](designs/D01-desktop/interface-budget.md) defines CPU targets, RAM, lane allocation, address map and power scenarios with automated positive/negative checks. Next: minimal CPU execution contract and staged RTL plan; physical interfaces remain gated.
 - CPU RTL and electrical motherboard implementation are gated; no invented chip pinouts or fabricated performance.
 - No server, rack, manufacturing or unrelated campaigns.
 

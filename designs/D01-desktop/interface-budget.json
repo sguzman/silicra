@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "revision": "0.2",
+  "status": "architectural-targets",
+  "cpu": {
+    "profile_target": "RVA23S64",
+    "clusters": 4,
+    "cores_per_cluster": 4,
+    "l1i_kib_per_core": 32,
+    "l1d_kib_per_core": 32,
+    "l2_kib_per_core": 1024,
+    "l3_mib": 64,
+    "vlen_bits": 256,
+    "physical_address_bits": 40,
+    "virtual_memory_target": "Sv48",
+    "interrupt_target": "RISC-V AIA",
+    "dma_target": "RISC-V IOMMU",
+    "clock_target_ps": 250
+  },
+  "memory": {
+    "channels": 2,
+    "slots_per_channel": 2,
+    "capacity_gib": 128,
+    "reference_population": [
+      64,
+      64
+    ],
+    "alternate_population": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "reference_rate_mt_s": 6400,
+    "alternate_rate_mt_s": null,
+    "data_bits_per_channel": 64
+  },
+  "pcie": {
+    "gen": 5,
+    "gt_s": 32,
+    "encoding_numerator": 128,
+    "encoding_denominator": 130,
+    "ecam_bus_count": 256,
+    "root_ports": [
+      {
+        "id": "RP0",
+        "lane_start": 0,
+        "lanes": 16,
+        "purpose": "GPU"
+      },
+      {
+        "id": "RP1",
+        "lane_start": 16,
+        "lanes": 8,
+        "purpose": "Expansion"
+      },
+      {
+        "id": "RP2",
+        "lane_start": 24,
+        "lanes": 4,
+        "purpose": "NVMe 1"
+      },
+      {
+        "id": "RP3",
+        "lane_start": 28,
+        "lanes": 4,
+        "purpose": "NVMe 2"
+      },
+      {
+        "id": "RP4",
+        "lane_start": 32,
+        "lanes": 4,
+        "purpose": "NVMe 3"
+      },
+      {
+        "id": "RP5",
+        "lane_start": 36,
+        "lanes": 4,
+        "purpose": "NVMe 4"
+      },
+      {
+        "id": "RP6",
+        "lane_start": 40,
+        "lanes": 8,
+        "purpose": "I/O aggregation"
+      }
+    ]
+  },
+  "address_regions": [
+    {
+      "name": "boot and platform control reserved",
+      "base_bytes": 0,
+      "size_bytes": 268435456
+    },
+    {
+      "name": "reserved low platform space",
+      "base_bytes": 268435456,
+      "size_bytes": 805306368
+    },
+    {
+      "name": "PCIe ECAM segment 0",
+      "base_bytes": 1073741824,
+      "size_bytes": 268435456
+    },
+    {
+      "name": "PCIe low MMIO",
+      "base_bytes": 1342177280,
+      "size_bytes": 805306368
+    },
+    {
+      "name": "DDR5 RAM aperture",
+      "base_bytes": 2147483648,
+      "size_bytes": 137438953472
+    },
+    {
+      "name": "PCIe high MMIO",
+      "base_bytes": 274877906944,
+      "size_bytes": 274877906944
+    }
+  ],
+  "power_scenarios": [
+    {
+      "name": "moderate",
+      "cpu_w": 125,
+      "gpu_w": 250,
+      "other_dc_w": 75
+    },
+    {
+      "name": "enthusiast",
+      "cpu_w": 170,
+      "gpu_w": 350,
+      "other_dc_w": 90
+    },
+    {
+      "name": "stress envelope",
+      "cpu_w": 230,
+      "gpu_w": 450,
+      "other_dc_w": 110
+    }
+  ],
+  "open_gates": [
+    "physical package and pinout",
+    "DDR5 controller/PHY IP, DIMM topology and training",
+    "PCIe controller/PHY IP and Gen7 feasibility",
+    "cache/coherence/interconnect implementation",
+    "IOMMU and interrupts implementation",
+    "board regulator sizing and transient response",
+    "GPU and Linux firmware/driver interoperability"
+  ]
+}

@@ -31,3 +31,6 @@ Stop and report any gate that cannot be met. A functional architectural simulato
 - https://github.com/The-OpenROAD-Project/asap7
 
 No third-party CAD copied. Specifications other than user-requested purpose/features and earlier CPU targets are provisional design decisions.
+
+## Subsequent contract refinement
+[Interface budget v0.2](interface-budget.md) and [machine-readable parameters](interface-budget.json) refine logical CPU/memory/PCIe/physical-address and power assumptions without changing the approved desktop goals. Original v0.1 remains the platform baseline; physical interfaces remain unimplemented.
