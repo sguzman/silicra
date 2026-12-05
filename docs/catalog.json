@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "R01",
+      "name": "ASUS PRIME B650-PLUS reference study",
+      "kind": "board-reference",
+      "status": "conceptual",
+      "revision": "0.1",
+      "dependencies": [],
+      "evidence": "Public specifications; original conceptual diagram only",
+      "diagram": "assets/b650-architecture.svg"
+    },
+    {
+      "id": "D01",
+      "name": "Four-channel rack fan controller",
+      "kind": "original-board",
+      "status": "proposed",
+      "revision": "0.0",
+      "dependencies": [],
+      "evidence": "Proposal only; no design or results"
+    }
+  ]
+}
