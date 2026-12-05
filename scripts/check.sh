@@ -16,4 +16,6 @@ bash scripts/check-platform.sh
 
 bash scripts/check-interface-budget.sh
 
-bash scripts/check-c01.sh
+if [[ "${1:-all}" != "--platform-only" ]]; then
+  bash scripts/check-c01.sh
+fi

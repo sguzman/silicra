@@ -1,4 +1,4 @@
-name: Bootstrap checks
+name: Silicra checks
 on:
   push:
   pull_request:
@@ -8,8 +8,28 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      - run: nix develop .#ci --command bash scripts/check.sh
+        id: nix
+      - name: Realize Nix environment
+        id: environment
+        timeout-minutes: 10
+        run: nix develop .#ci --command true
+      - name: Platform and smoke checks
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
+        timeout-minutes: 3
+        run: nix develop .#ci --command bash scripts/check.sh --platform-only
+      - name: CPU directed simulation
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
+        timeout-minutes: 4
+        run: nix develop .#ci --command bash scripts/check-c01.sh directed
+      - name: CPU differential simulation
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
+        timeout-minutes: 8
+        run: nix develop .#ci --command bash scripts/check-c01.sh differential
+      - name: CPU generic synthesis
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
+        timeout-minutes: 5
+        run: nix develop .#ci --command bash scripts/check-c01.sh synthesis
