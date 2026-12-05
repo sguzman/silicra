@@ -15,3 +15,5 @@ echo "PASS: bootstrap catalog and digital simulation smoke check"
 bash scripts/check-platform.sh
 
 bash scripts/check-interface-budget.sh
+
+bash scripts/check-c01.sh

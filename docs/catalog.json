@@ -17,11 +17,23 @@
       "kind": "original-board",
       "status": "conceptual",
       "revision": "0.2",
-      "dependencies": [],
+      "dependencies": [
+        "C01"
+      ],
       "evidence": "Architecture and interface budgets only; CPU, PHY and PCB unimplemented",
       "report": "https://github.com/sguzman/silicra/blob/main/designs/D01-desktop/flagship.md",
       "diagram": "assets/d01-flagship.svg",
       "interface_budget": "https://github.com/sguzman/silicra/blob/main/designs/D01-desktop/interface-budget.md"
+    },
+    {
+      "id": "C01",
+      "name": "Silicra C01 desktop CPU",
+      "kind": "original-processor",
+      "status": "conceptual",
+      "revision": "B0",
+      "dependencies": [],
+      "evidence": "Partial RV64 integer RTL authored; CI verification pending; flagship targets unimplemented",
+      "report": "https://github.com/sguzman/silicra/blob/main/designs/C01-cpu/README.md"
     }
   ]
 }
