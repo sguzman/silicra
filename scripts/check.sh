@@ -11,3 +11,5 @@ test -s docs/index.html
 test -s docs/assets/b650-architecture.svg
 test -s index.html
 echo "PASS: bootstrap catalog and digital simulation smoke check"
+
+bash scripts/check-platform.sh

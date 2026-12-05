@@ -13,13 +13,14 @@
     },
     {
       "id": "D01",
-      "name": "RISC-V desktop motherboard",
+      "name": "Silicra flagship RISC-V desktop",
       "kind": "original-board",
-      "status": "proposed",
-      "revision": "0.0",
+      "status": "conceptual",
+      "revision": "0.1",
       "dependencies": [],
-      "evidence": "Processor feasibility survey complete; K3-CoM260 desktop carrier recommended, architecture pending",
-      "report": "https://github.com/sguzman/silicra/blob/main/designs/D01-desktop/feasibility.md"
+      "evidence": "Architecture targets only; C01 hypothetical CPU; no electrical or physical validation",
+      "report": "https://github.com/sguzman/silicra/blob/main/designs/D01-desktop/flagship.md",
+      "diagram": "assets/d01-flagship.svg"
     }
   ]
 }

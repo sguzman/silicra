@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "D01",
+  "revision": "0.1",
+  "status": "conceptual",
+  "purpose": "flagship personal graphical Linux desktop",
+  "cpu": {
+    "id": "C01",
+    "status": "hypothetical",
+    "isa": "RV64",
+    "cores": 16,
+    "clock_target_mhz": 4000,
+    "l3_mib": 64,
+    "ddr5_capacity_gib": 128,
+    "memory_channels": 2,
+    "data_bits_per_channel": 64,
+    "memory_target_mt_s": 6400,
+    "pcie_lanes_target": 48,
+    "pcie_baseline_gen": 5,
+    "pcie_research_gen": 7,
+    "package": "TBD",
+    "power_w": "TBD"
+  },
+  "board": {
+    "form_factor": "ATX",
+    "width_mm": 305,
+    "height_mm": 244,
+    "dimm_slots": 4,
+    "full_capacity_population": "2 x 64 GiB; 4-DIMM rate and support TBD",
+    "links": [
+      {
+        "name": "Primary discrete GPU",
+        "lanes": 16,
+        "gen": 5
+      },
+      {
+        "name": "Secondary expansion",
+        "lanes": 8,
+        "gen": 5
+      },
+      {
+        "name": "NVMe 1",
+        "lanes": 4,
+        "gen": 5
+      },
+      {
+        "name": "NVMe 2",
+        "lanes": 4,
+        "gen": 5
+      },
+      {
+        "name": "NVMe 3",
+        "lanes": 4,
+        "gen": 5
+      },
+      {
+        "name": "NVMe 4",
+        "lanes": 4,
+        "gen": 5
+      },
+      {
+        "name": "I/O aggregation",
+        "lanes": 8,
+        "gen": 5
+      }
+    ],
+    "io_targets": [
+      "USB4 80 Gbps via controller",
+      "USB-A and USB-C",
+      "10 GbE",
+      "Wi-Fi 7 M.2 E-key PCIe/USB module",
+      "Bluetooth via replaceable module",
+      "multichannel audio",
+      "UEFI-compatible boot path",
+      "front panel and cooling headers"
+    ],
+    "display": "discrete GPU; DisplayPort 2.1-class target subject to GPU driver and firmware support",
+    "implementation": "No electrical pinout, PHY IP, chipset or package selected"
+  }
+}
