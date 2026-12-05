@@ -21,5 +21,8 @@ B5: out-of-order research, vector execution, timing/power/area tradeoffs and phy
 
 These phases are a staged execution plan, not promises of compliance or physical frequency. Keep motherboard electrical pinout gated on physical IP and package definitions.
 
-## B0 differential regression (verification in progress)
+## B0 differential regression (functional simulation passed)
 Independent dependency-free Rust semantic stimulus generator plus full-state SystemVerilog comparator. Three deterministic seeds, 4096 legal instructions each, all 32 registers and PC compared after every retirement. Covers 28 operation types; JALR and faults remain directed. The original B0 supports 29 instruction mnemonics (not 31 as previously reported). This is a constrained execution-engine comparison, not a program-fetch simulation, ISA compliance suite or proof. B1 load/store RTL remains gated on passing B0 tests. Run `bash scripts/check-c01-diff.sh` in the CI shell. No results claimed before CI.
+
+## B0 observed evidence
+Diagnostic [CI run 47574825923](https://github.com/sguzman/silicra/actions/runs/47574825923), commit ddf0a328: platform checks, 85 directed checks, and all three differential seeds (12,288 retirements, 393,216 register comparisons, PC checked each step) passed. Yosys reached ABC mapping after generic optimization but timed out at 180 seconds. This is a failed synthesis run, not an RTL functional mismatch. Required generic gate synthesis now uses `synth -noabc` with a 360-second limit and structural checks, pending verification; ABC generic mapping remains an explicit separately bounded experiment (`bash scripts/check-c01.sh mapping`, or manual workflow dispatch), not included in the default gate. No mapped netlist, area or timing claim. B1 RTL remains gated on generic gate synthesis success; mapping is separately tracked and required for subsequent mapped physical/timing studies. No change to CPU RTL.

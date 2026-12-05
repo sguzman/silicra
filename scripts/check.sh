@@ -6,7 +6,7 @@ trap 'rm -rf "$tmp"' EXIT
 iverilog -g2012 -s counter_tb -o "$tmp/counter" simulations/smoke/counter.sv
 vvp "$tmp/counter" | tee "$tmp/result"
 grep -Fxq 'PASS: counter wrap and reset' "$tmp/result"
-jq -e '(.assets | length > 0) and ([.assets[].id] | length == (unique | length)) and all(.assets[]; (.status == "proposed" or .status == "conceptual") and (.kind | type == "string"))' docs/catalog.json >/dev/null
+jq -e '(.assets | length > 0) and ([.assets[].id] | length == (unique | length)) and all(.assets[]; (.status == "proposed" or .status == "conceptual" or .status == "simulated") and (.kind | type == "string"))' docs/catalog.json >/dev/null
 test -s docs/index.html
 test -s docs/assets/b650-architecture.svg
 test -s index.html
