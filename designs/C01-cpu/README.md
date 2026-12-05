@@ -35,3 +35,6 @@ Diagnostic [CI run 47574825923](https://github.com/sguzman/silicra/actions/runs/
 
 ## B1b verified; B2a authored
 [B2a machine contract](B2-machine-contract.md) records B1b evidence and the machine-only synchronous exception/CSR implementation. B2a CI pending; B1b preserved. Next B2b interrupts and fetched bare-metal program after B2a verification. Full privileged and ISA compliance not claimed.
+
+## B2a verified; B2b authored
+[B2b interrupt contract](B2b-interrupt-contract.md) records B2a evidence and new machine IRQ/fetched-program implementation, CI pending. No Linux or complete privileged compliance claim.

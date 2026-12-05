@@ -34,4 +34,5 @@ if [[ "$stage" == all ]]; then
   bash scripts/check-c01-b1a.sh
   bash scripts/check-c01-b1b.sh
   bash scripts/check-c01-b2a.sh
+  bash scripts/check-c01-b2b.sh
 fi
