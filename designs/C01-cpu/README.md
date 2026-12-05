@@ -20,3 +20,6 @@ B4: MMU, atomics, extensions, multicore/coherence and Linux bring-up in stages.
 B5: out-of-order research, vector execution, timing/power/area tradeoffs and physical design studies.
 
 These phases are a staged execution plan, not promises of compliance or physical frequency. Keep motherboard electrical pinout gated on physical IP and package definitions.
+
+## B0 differential regression (verification in progress)
+Independent dependency-free Rust semantic stimulus generator plus full-state SystemVerilog comparator. Three deterministic seeds, 4096 legal instructions each, all 32 registers and PC compared after every retirement. Covers 28 operation types; JALR and faults remain directed. The original B0 supports 29 instruction mnemonics (not 31 as previously reported). This is a constrained execution-engine comparison, not a program-fetch simulation, ISA compliance suite or proof. B1 load/store RTL remains gated on passing B0 tests. Run `bash scripts/check-c01-diff.sh` in the CI shell. No results claimed before CI.
