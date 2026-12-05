@@ -13,12 +13,12 @@
     },
     {
       "id": "D01",
-      "name": "RISC-V computing motherboard",
+      "name": "RISC-V desktop motherboard",
       "kind": "original-board",
       "status": "proposed",
       "revision": "0.0",
       "dependencies": [],
-      "evidence": "Proposal only; compute module carrier or bare-SoC architecture not yet selected"
+      "evidence": "Personal desktop PC proposal; processor, form factor and implementation undecided"
     }
   ]
 }
