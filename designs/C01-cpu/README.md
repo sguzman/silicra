@@ -38,3 +38,6 @@ Diagnostic [CI run 47574825923](https://github.com/sguzman/silicra/actions/runs/
 
 ## B2a verified; B2b authored
 [B2b interrupt contract](B2b-interrupt-contract.md) records B2a evidence and new machine IRQ/fetched-program implementation, CI pending. No Linux or complete privileged compliance claim.
+
+## B2b verified; B3a frontend authored
+[B3 pipeline contract](B3-pipeline-contract.md) records the verified boot and interrupt evidence and the registered fetch stage; B3a tests and synthesis pending. B2b execution engine unchanged. Next B3b after B3a passes.

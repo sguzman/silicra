@@ -30,11 +30,11 @@
       "name": "Silicra C01 desktop CPU",
       "kind": "original-processor",
       "status": "simulated",
-      "revision": "B2a",
+      "revision": "B2b",
       "dependencies": [],
-      "evidence": "Machine-mode synchronous CSR/trap subset verified; 155 directed checks, ALU/memory regressions, 22226 generic cells; B2b IRQ/fetched boot pending; ABC unresolved",
+      "evidence": "58 interrupt checks, fetched bare-metal program (30 retirements/34 cycles), 22526 generic cells verified; B3a frontend authored, CI pending; ABC unresolved",
       "report": "https://github.com/sguzman/silicra/blob/main/designs/C01-cpu/README.md",
-      "verification": "https://github.com/sguzman/silicra/actions/runs/47584155981"
+      "verification": "https://github.com/sguzman/silicra/actions/runs/47585155828"
     }
   ]
 }
