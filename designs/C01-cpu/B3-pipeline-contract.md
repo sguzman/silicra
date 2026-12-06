@@ -9,3 +9,5 @@ Acceptance: sequential dependent chain retires each cycle after fill; wrong-path
 
 ## B3b and onward
 Next after B3a verification: build a separate staged execution engine with explicit valid bits and architectural retirement, initially an integer subset; compare against B2b architectural outcomes. Design decode/execute separation, RAW hazard scoreboard or forwarding, control redirection/flush priority, precise exceptions/interrupts, and memory backpressure before adding more stages. Add full memory and CSR parity incrementally, benchmark cycles under defined workloads, then investigate dynamic branch prediction. Do not claim a faster clock from stage count alone. Full ISA/privileged support, multicore coherence, timing, and physical motherboard interfaces remain gated. No server scope.
+
+Detailed [B3b staged execution contract](B3b-execution-contract.md) and independent fetched-program retirement fixture added while B3a CI is queued. B3b RTL remains gated; B3a additional trace regression is integrated in CI.

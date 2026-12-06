@@ -16,3 +16,5 @@ done
 timeout --kill-after=10s 360s yosys -Q -p 'read_verilog -sv rtl/c01/c01_b2b.sv rtl/c01/c01_b3a.sv; hierarchy -check -top c01_b3a; synth -noabc -top c01_b3a; check -assert; stat' > "$tmp/synth.log" 2>&1 || { rc=$?; tail -100 "$tmp/synth.log"; exit "$rc"; }
 tail -50 "$tmp/synth.log"
 echo 'PASS: C01-B3a generic gate synthesis (not physical mapping or timing)'
+
+bash scripts/check-c01-pipeline-trace.sh
